@@ -701,6 +701,13 @@ impl Usrp {
         })
     }
 
+    /// Enables or disables IQ balance correction
+    pub fn set_rx_iq_balance_enabled(&mut self, enabled: bool, channel: usize) -> Result<(), Error> {
+        check_status(unsafe {
+            uhd_sys::uhd_usrp_set_rx_iq_balance_enabled(self.0, enabled, channel as _)
+        })
+    }
+
     /// Sets the receive center frequency
     pub fn set_rx_frequency(
         &mut self,
