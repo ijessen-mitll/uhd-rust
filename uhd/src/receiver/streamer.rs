@@ -72,6 +72,19 @@ impl<I> ReceiveStreamer<'_, I> {
         num_channels
     }
 
+    /// Returns the max number of samples per buffer per packet that this streamer supports
+    pub fn max_num_samps(&self) -> usize {
+        let mut num_samps = 0usize;
+        check_status(unsafe {
+            uhd_sys::uhd_rx_streamer_max_num_samps(
+                self.handle,
+                &mut num_samps as *mut usize as *mut _,
+            )
+        })
+        .unwrap();
+        num_samps
+    }
+
     /// Receives samples from the USRP
     ///
     /// buffers: One or more buffers (one per channel) where the samples will be written. All
